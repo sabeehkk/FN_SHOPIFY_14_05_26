@@ -19,13 +19,7 @@
     {% endif %}
 
     <li class="site-nav--has-dropdown first-level-dropdown {% if is-mega-menu %} mega-menu{% endif %}" aria-haspopup="true">
-      <a href="{{ link.url }}" class="site-nav__link">
-        <div class="site-nav--link-wrapper">
-          <span class="site-nav--link-text animated-underline">
-            {{ link.title }}
-          </span>
-        </div>
-      </a>
+    
 
       {% liquid 
         assign has_subdropdowns = false
@@ -35,6 +29,14 @@
           endif
         endfor
       %}
+
+      <a href="{{ link.url }}" class="site-nav__link">
+        <div class="site-nav--link-wrapper">
+          <span class="site-nav--link-text animated-underline">
+             {{ link.title }} 
+          </span>
+        </div>
+      </a>
 
       <ul 
         class="site-nav__dropdown{% unless is-mega-menu %} standard-dropdown{% else %} mega-menu-dropdown{% endunless %}{% if request.design_mode %} theme-editor-active{% endif %}{% if has_subdropdowns %} has--subdropdowns{% endif %}"
@@ -131,6 +133,28 @@
           </div>
         </ul>
       {% endif %}
+    </li>
+  {% endif %}
+
+  {% if link-title == 'popular' %}
+    {% liquid
+      assign about_us_page = pages['about-us']
+      assign about_page = pages['about']
+      assign about_us_url = '/pages/about'
+      if about_us_page != blank
+        assign about_us_url = about_us_page.url
+      elsif about_page != blank
+        assign about_us_url = about_page.url
+      endif
+    %}
+    <li class="first-level-dropdown">
+      <a href="{{ about_us_url }}" class="site-nav__link">
+        <div class="site-nav--link-wrapper">
+          <span class="site-nav--link-text animated-underline">
+            About Us
+          </span>
+        </div>
+      </a>
     </li>
   {% endif %}
 {% endfor %}

@@ -1,5 +1,11 @@
 {{ 'template-404.min.css' | asset_url | stylesheet_tag: preload: true }}
 
+{% if request.path == '/pages/about-us' %}
+  <script>
+    window.location.replace('/pages/about');
+  </script>
+{% endif %}
+
 <div class="wrapper-spacing--h wrapper-spacing--v--template">
   <div class="width--content">
     <div class="grid error-page--wrapper">
